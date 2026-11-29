@@ -10,4 +10,5 @@ sudo systemctl --now enable arch-rate-mirrors@archlinuxcn.timer
 sudo systemctl --now enable arch-rate-mirrors@cachyos.timer
 sudo systemctl --now enable arch-rate-mirrors@chaotic-aur.timer
 sudo systemctl start pkgstats.timer
-systemctl --user --now enable arch-update.timer
+systemctl --user --now disable arch-update.timer 2> /dev/null || true
+systemctl --user --now enable shelly-notifications.service

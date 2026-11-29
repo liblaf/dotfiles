@@ -1,0 +1,32 @@
+# ref: <https://www.seafoam-labs.org/shelly-alpm/docs/config/#gui-configuration-settingsjson>
+
+# General & Navigation
+NoConfirm: true
+ShellySearchEnabled: true
+WebviewEnabled: true
+
+# Package Sources & Ecosystems
+AurEnabled: true
+AurWarningConfirmed: true
+AppImageEnabled: true
+FlatPackEnabled: true
+
+# Standard Package Management
+PackageManagementRemoveConfigs: true
+PackageInstallUpgrade: true
+PackageInstallShowDetailPane: true
+
+# AUR Package Management
+AurInstallUseChroot: true
+AurInstallRunChecks: true
+AurInstallShowDetailPane: true
+AurUpdateRunChecks: true
+
+# Search
+SearchShowDetailPane: true
+
+# System Tray & Background Updates
+TrayEnabled: true
+TrayAutoStart: true
+UseSymbolicTray: false
+UseUiForUpdate: true

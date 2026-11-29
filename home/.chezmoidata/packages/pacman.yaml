@@ -1,5 +1,5 @@
 packages:
-  arch:
+  pacman:
     - 3dslicer
     - 7zip
     - antigravity-cli
@@ -7,7 +7,6 @@ packages:
     - archlinuxcn-keyring
     - argc
     - aria2
-    - auth-thu-bin
     - bear
     - biber
     - binary
@@ -18,18 +17,16 @@ packages:
     - chaotic-keyring
     - chaotic-mirrorlist
     - chezmoi
-    - chsrc-bin
     - cine
     - claude-code
     - cmake
-    - codexbar-cli
     - collision
     - compsize
     - cppcheck
     - cross
     - csvlens
     - curtail
-    - dasel-bin
+    - dasel
     - ddcutil # < gnome-shell-extension-display-brightness-ddcutil-git
     - difftastic
     - dnsmasq # < libvirt: required for default NAT/DHCP for guests
@@ -42,12 +39,10 @@ packages:
     - earlyoom
     - extension-manager
     - eyedropper
-    - faceform-wrap
     - fio
     - firewalld
     - flatseal
-    - fnox-bin
-    - freeze-bin
+    - fwupd # < shelly: Firmware page for device firmware updates
     - fx
     - gdu
     - geekbench
@@ -86,7 +81,6 @@ packages:
     - ibus-typing-booster
     - identity
     - inkscape
-    - journalctl-desktop-notification
     - jq
     - junction
     - lazydocker
@@ -95,9 +89,7 @@ packages:
     - lldb
     - lnav
     - lshw
-    - manggo
     - microsoft-edge-stable-bin
-    - mihomo-smart-bin
     - miniserve
     - mise
     - mkdocstrings
@@ -112,20 +104,17 @@ packages:
     - obfuscate
     - obs-studio
     - obsidian
-    - ookla-speedtest-bin
     - openai-codex
     - openbsd-netcat # < libvirt: for remote management over SSH
     - opencode
     - otf-latinmodern-math
     - otf-monaspace-nerd
     - ouch
-    - ov-bin
     - oxker
     - pandoc-bin # extra/pandoc-cli depends on so many packages
     - paper-clip
     - papers
     - paraview
-    - paru
     - perl-file-homedir # < texlive-binextra: for latexindent
     - perl-yaml-tiny # < texlive-binextra: for latexindent
     - pixi
@@ -140,7 +129,6 @@ packages:
     - python-beautifulsoup4
     - python-build
     - python-cachetools
-    - python-cpplint
     - python-cytoolz
     - python-einops
     - python-etils
@@ -202,7 +190,6 @@ packages:
     - remmina
     - resources
     - restic
-    - restic-browser-bin
     - resticprofile
     - resvg # < yazi: for SVG preview
     - rime-ice-pinyin-git
@@ -213,6 +200,8 @@ packages:
     - sccache
     - seahorse
     - shellcheck-static # static version not depending on GHC libraries
+    - shelly
+    - shelly-flatpak-backend # < shelly: Flatpak package management support
     - shfmt
     - smartmontools
     - sniffnet
@@ -221,7 +210,6 @@ packages:
     - starship
     - switcheroo
     - swtpm # < libvirt: TPM emulator support
-    - t3code-bin
     - tabiew
     - tailscale
     - telegram-desktop
@@ -230,15 +218,13 @@ packages:
     - texlive-langenglish
     - textpieces
     - tokei
-    - tokui-bin
     - tombi
+    - topgrade
     - trash-cli
     - trippy
     - ttf-cascadia-code-nerd
     - ttf-maplemononormal-nf-cn-unhinted
     - ttf-mona-sans
-    - ttf-ms-win11-auto
-    - ttf-ms-win11-auto-zh_cn
     - ttf-twemoji
     - ty
     - usage # < mise: completion support
@@ -255,8 +241,6 @@ packages:
     - vulkan-tools # Vulkan
     - wireguard-tools
     - wl-clipboard
-    - wps-office-365 # Flatpak can open duplicate windows in integrated mode
-    - wps-office-365-fonts
     - wrangler
     - xdg-terminal-exec
     - xh

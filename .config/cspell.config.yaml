@@ -13,7 +13,6 @@ ignoreRandomStrings: true
 maxFileSize: 32KB
 useGitignore: true
 words:
-  - acpi
   - adwaita
   - alerta
   - aliyun
@@ -29,6 +28,7 @@ words:
   - bmalehorn
   - btrfs
   - buildenv
+  - bunx
   - cachy
   - cachyos
   - caffe
@@ -44,11 +44,8 @@ words:
   - cppcheck
   - cpus
   - csvlens
-  - cuda
-  - cupy
   - cytoolz
   - dasel
-  - dbus
   - dconf
   - ddcutil
   - ddns
@@ -57,7 +54,6 @@ words:
   - dhcpv
   - difft
   - difftastic
-  - direnv
   - distcc
   - dnsmasq
   - dnssec
@@ -77,7 +73,8 @@ words:
   - fnox
   - forgejo
   - freeipmi
-  - fwupdmgr
+  - fwupd
+  - garuda
   - gcampax
   - gcan
   - gdsm
@@ -99,7 +96,6 @@ words:
   - gruntfuggly
   - gsettings
   - gshadow
-  - gsub
   - gvariant
   - haruna
   - httpx
@@ -117,7 +113,6 @@ words:
   - konsole
   - koofr
   - lessutfchardef
-  - libalpm
   - liblaf
   - libva
   - libvirtd
@@ -141,7 +136,6 @@ words:
   - mkdocs
   - mkdocstrings
   - mkhl
-  - mkinitcpio
   - msys
   - mteam
   - multicd
@@ -175,16 +169,18 @@ words:
   - omnia
   - ookla
   - orhun
-  - otrust
   - oxker
+  - pamac
   - paru
   - peterjc
   - pgid
+  - pikaur
   - pipx
   - pkgs
   - pkief
   - platformdirs
   - plotly
+  - pnpx
   - prek
   - prio
   - psub
@@ -217,7 +213,6 @@ words:
   - rvben
   - sccache
   - scipy
-  - setaf
   - sharzyl
   - shfmt
   - shuf
@@ -239,7 +234,6 @@ words:
   - tabiew
   - tailf
   - tboox
-  - tchx
   - timesyncd
   - tmpl
   - tokei
@@ -248,15 +242,12 @@ words:
   - tomlkit
   - toolsai
   - toolz
-  - tput
   - tqdm
   - trimesh
   - trippy
-  - tsukimi
-  - tsuna
+  - trizen
   - twemoji
   - uaccess
-  - udevadm
   - uefi
   - unconfigured
   - unhinted

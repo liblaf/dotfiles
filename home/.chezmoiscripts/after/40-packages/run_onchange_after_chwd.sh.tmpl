@@ -5,15 +5,16 @@ set -o nounset
 set -o pipefail
 
 # {{ include ".snippets/has-nvidia.sh" }}
-# {{ output "chwd" "--version" | trim }}
+# {{ output "chwd" "--version" | sha256sum }}
 
 sudo chwd --autoconfigure --ai_sdk
 
 if has-nvidia; then
-  paru --sync --noconfirm --needed - << 'EOF'
-python-cupy
-python-nvidia-ml-py
-python-torchvision-cuda
-EOF
+  readonly packages=(
+    python-cupy
+    python-nvidia-ml-py
+    python-torchvision-cuda
+  )
+  shelly install standard "${packages[@]}" --needed --no-confirm
   uv tool install nvitop
 fi

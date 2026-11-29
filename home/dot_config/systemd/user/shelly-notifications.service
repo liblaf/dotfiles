@@ -1,0 +1,15 @@
+# -*- mode: ini; -*-
+# ref: <https://github.com/Seafoam-Labs/Shelly-ALPM/blob/b55444a78177c171f1fee83919541430f56760ef/Shelly.Ui.Gtk/src/services/systemd_tray.zig#L9-L22>
+
+[Unit]
+Description=Shelly Notifications Tray Service
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/shelly-notifications
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

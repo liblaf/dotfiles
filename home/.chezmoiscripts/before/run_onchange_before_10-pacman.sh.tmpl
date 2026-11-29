@@ -48,15 +48,15 @@ sudo pacman --sync --noconfirm --needed --sysupgrade --refresh - << 'EOF'
 arch4edu-keyring
 archlinuxcn-keyring
 chaotic-keyring
-paru
+shelly
 EOF
 
-# Force the `ttf-ms-win11-auto` UDisks probe to fail so its PKGBUILD uses the full-ISO
-# download path. The HTTPDirFS path otherwise creates a zero-sized loop device that
-# UDisks cannot mount. This only redirects D-Bus for this script and its child
-# processes; it does not change the system bus itself.
-export DBUS_SYSTEM_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/nonexistence"
-
-paru --sync --noconfirm --needed - << 'EOF'
-{{ join "\n" .packages.arch }}
+readarray -t pacman_packages << 'EOF'
+{{ join "\n" .packages.pacman }}
 EOF
+shelly install standard "${pacman_packages[@]}" --needed --no-confirm
+
+readarray -t aur_packages << 'EOF'
+{{ join "\n" .packages.aur }}
+EOF
+shelly install aur "${aur_packages[@]}" --needed --no-confirm

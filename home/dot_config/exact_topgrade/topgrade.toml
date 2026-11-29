@@ -1,0 +1,54 @@
+# ref: <file:///usr/share/doc/topgrade/config.example.toml>
+
+[misc]
+# Show the reason for skipped steps (default: false)
+# This has no effect if the "only" option is specified
+show_skipped = true
+
+# Cleanup temporary or old files (default: false)
+cleanup = true
+
+# Custom commands
+[commands]
+"Codex Plugin Marketplace" = "codex plugin marketplace upgrade"
+
+[linux]
+# Arch Package Manager to use.
+# Allowed values:
+#   autodetect, aura, garuda_update, pacman, pamac, paru, pikaur, shelly, trizen, yay
+arch_package_manager = "shelly"
+
+[git]
+# Additional git repositories to pull or fetch
+repos = ["~/.config/sub-store"]
+
+[mise]
+# Upgrades to the latest version available, bumping the version in mise.toml
+# (default: false)
+bump = true
+
+[firmware]
+# Offer to update firmware; if false just check for and display available updates
+upgrade = true
+
+[containers]
+# Run 'docker system prune' to clean up unused containers, networks, and build cache
+# (default: false)
+system_prune = true
+
+[vscode]
+# Remove extension directories listed in each VS Code-compatible editor's
+# `.obsolete` marker after a successful extension update.
+# (default: false)
+cleanup_obsolete_extensions = true
+
+[skills]
+# Package runner to use to run the `skills` CLI when no local `skills`
+# binary is present in PATH.
+# Allowed values:
+#   npm  (runs `npx skills`)
+#   pnpm (runs `pnpx skills`)
+#   bun  (runs `bunx skills`)
+#   yarn (runs `yarn dlx skills`)
+# (default: npm)
+package_manager = "bun"
