@@ -26,7 +26,4 @@ extract_model = "gpt-6.2-sol"
 
 [sandbox_workspace_write]
 network_access = true
-writable_roots = ["~/.bun", "~/.cache", "~/.cargo", "~/.config", "~/.npm", "~/.pixi"]
-
-[shell_environment_policy.set]
-UV_FROZEN = "1"
+writable_roots = ["~/.bun", "~/.cache", "~/.cargo", "~/.npm", "~/.pixi"]

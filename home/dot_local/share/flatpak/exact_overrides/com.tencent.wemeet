@@ -1,0 +1,7 @@
+# -*- mode: ini; -*-
+
+[Environment]
+# TODO: remove this workaround once upstream issue is fixed
+# ref: <https://github.com/flathub/com.tencent.wemeet/issues/56#issuecomment-3931466450>
+__EGL_VENDOR_LIBRARY_FILENAMES = /usr/lib/x86_64-linux-gnu/GL/default/share/glvnd/egl_vendor.d/50_mesa.json
+EGL_PLATFORM = x11

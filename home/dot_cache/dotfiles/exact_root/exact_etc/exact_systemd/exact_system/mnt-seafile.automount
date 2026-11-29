@@ -1,8 +1,8 @@
 # -*- mode: ini; -*-
 
+[Automount]
+TimeoutIdleSec = 10min
+Where = /mnt/seafile
+
 [Install]
 WantedBy = multi-user.target
-
-[Automount]
-Where = /mnt/seafile
-TimeoutIdleSec = 10min

@@ -12,5 +12,5 @@ if status is-interactive
     abbr --add gst "git status"
 
     abbr --add gdm "git diff main"
-    abbr --add gdsm "git diff --stats main"
+    abbr --add gdsm "git diff --stat main"
 end

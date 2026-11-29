@@ -4,8 +4,6 @@ set -o errexit
 set -o nounset
 set -o pipefail
 
-# {{ include ".snippets/group-add.sh" }}
-
 readonly SOURCE_ROOT="$CHEZMOI_SOURCE_DIR/dot_cache/dotfiles/exact_root"
 
 sudo install --verbose \
@@ -15,20 +13,18 @@ sudo install --verbose \
   "$SOURCE_ROOT/exact_usr/exact_local/exact_bin/executable_direct.sh" \
   '/usr/local/bin/direct.sh'
 
-function setup-mirrors() {
-  local -r repo="$1"
+for repo in arch4edu archlinuxcn chaotic-aur; do
   case "$repo" in
-    'chaotic-aur') local -r mirrorlist="/etc/pacman.d/chaotic-mirrorlist" ;;
-    *) local -r mirrorlist="/etc/pacman.d/$repo-mirrorlist" ;;
+    'chaotic-aur') mirrorlist='/etc/pacman.d/chaotic-mirrorlist' ;;
+    *) mirrorlist="/etc/pacman.d/$repo-mirrorlist" ;;
   esac
-  if [[ -f $mirrorlist ]]; then return; fi
-  arch-rate-mirrors.sh "$repo"
-}
-setup-mirrors 'arch4edu'
-setup-mirrors 'archlinuxcn'
-setup-mirrors 'chaotic-aur'
+  if [[ ! -f $mirrorlist ]]; then
+    arch-rate-mirrors.sh "$repo"
+  fi
+done
 
-sudo cp --verbose "$SOURCE_ROOT/exact_etc/pacman.conf" '/etc/pacman.conf'
+sudo install --mode='u=rw,go=r' --verbose \
+  "$SOURCE_ROOT/exact_etc/pacman.conf" '/etc/pacman.conf'
 
 sudo pacman-key --init
 
@@ -61,8 +57,6 @@ EOF
 # processes; it does not change the system bus itself.
 export DBUS_SYSTEM_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/nonexistence"
 
-# {{ if .packages.arch }}
 paru --sync --noconfirm --needed - << 'EOF'
 {{ join "\n" .packages.arch }}
 EOF
-# {{ end }} // if .packages.arch

@@ -5,6 +5,7 @@ set -o pipefail
 
 sudo systemctl --now enable "$(systemd-escape --suffix='automount' --path '/mnt/DATA41/Users/liqin')"
 sudo systemctl --now enable "$(systemd-escape --suffix='automount' --path '/mnt/DATA41/Users2/liqin')"
+sudo systemctl --now enable "$(systemd-escape --suffix='automount' --path '/mnt/DATA41/Users3/liqin')"
 
 if [[ "$(hostname)" == 'PC07' ]]; then
   sudo systemctl --now enable "$(systemd-escape --suffix='automount' --path '/mnt/PC07sda1')"

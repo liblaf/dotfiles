@@ -1,14 +1,18 @@
 # -*- mode: toml; -*-
-#:schema https://json.schemastore.org/uv.json
+#:schema https://raw.githubusercontent.com/SchemaStore/schemastore/master/src/schemas/json/uv.json
 # ref: <https://docs.astral.sh/uv/reference/settings/>
 
+preview-features = ["proxy-index"]
 python-install-mirror = "{{ .mirrors.python_build_standalone }}"
 python-preference = "only-managed"
 
 [[index]]
 default = true
-name = "mirror"
-url = "{{ .mirrors.pypi }}/simple"
+name = "pypi"
+url = "https://pypi.org/simple/"
 
-[pip]
-index-url = "{{ .mirrors.pypi }}/simple"
+[[proxy-index]]
+artifact-base-url = "{{ .mirrors.pypi }}/packages/"
+name = "pypi-mirror"
+proxy-for = "pypi"
+url = "{{ .mirrors.pypi }}/simple/"

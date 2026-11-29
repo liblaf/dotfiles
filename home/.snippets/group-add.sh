@@ -7,6 +7,7 @@ function group-add() {
     # ref: <https://wiki.archlinux.org/title/Users_and_groups#Group_management>
     sudo gpasswd --add "$user" "$group"
   else
-    echo "group '$group' does not exist"
+    echo "group '$group' does not exist" >&2
+    return 1
   fi
 }

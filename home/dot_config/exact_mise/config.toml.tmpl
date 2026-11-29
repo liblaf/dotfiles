@@ -14,6 +14,9 @@ package_manager = "bun"
 [settings.pipx]
 registry_url = "{{ .mirrors.pypi }}/simple/{}"
 
+[settings.pypi]
+registry_url = "{{ .mirrors.pypi }}/simple/{}"
+
 [settings.python]
 uv_venv_auto = "create|source"
 uv_venv_create_args = ["--prompt", ".", "--system-site-packages"]

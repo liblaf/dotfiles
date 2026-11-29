@@ -1,4 +1,7 @@
-if status is-interactive
-    and type --query ip
-    alias ip 'ip -color=auto'
+function ip --wraps='ip'
+    if status is-interactive
+        command ip -color=auto $argv
+    else
+        command ip $argv
+    end
 end

@@ -12,7 +12,7 @@ sort-candidate-option=0
 
 [com/github/stunkymonkey/nautilus-open-any-terminal]
 new-tab=true
-terminal='rio'
+terminal='ghostty'
 
 [io/missioncenter/MissionCenter]
 is-maximized=true
@@ -83,17 +83,6 @@ button-layout='appmenu:minimize,maximize,close'
 resize-with-right-button=false
 titlebar-font='Noto Sans Bold 11'
 
-[org/gnome/evince/default]
-continuous=true
-dual-page=true
-dual-page-odd-left=true
-enable-spellchecking=true
-fullscreen=false
-inverted-colors=true
-show-sidebar=true
-sidebar-page='thumbnails'
-sizing-mode='automatic'
-
 [org/gnome/mutter]
 attach-modal-dialogs=true
 center-new-windows=false
@@ -111,13 +100,59 @@ default-folder-viewer='list-view'
 [org/gnome/nautilus/window-state]
 maximized=true
 
-[org/gnome/settings-daemon/plugins/media-keys]
-custom-keybindings=['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/flameshot/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/t3code/']
+[org/gnome/Resources]
+apps-show-combined-memory=true
+apps-show-cpu=true
+apps-show-decoder=true
+apps-show-drive-read-speed=true
+apps-show-drive-read-total=true
+apps-show-drive-write-speed=true
+apps-show-drive-write-total=true
+apps-show-encoder=true
+apps-show-gpu-memory=true
+apps-show-gpu=true
+apps-show-memory=true
+apps-show-swap=true
+detailed-priority=true
+processes-show-combined-memory=true
+processes-show-commandline=true
+processes-show-cpu=true
+processes-show-decoder=true
+processes-show-drive-read-speed=true
+processes-show-drive-read-total=true
+processes-show-drive-write-speed=true
+processes-show-drive-write-total=true
+processes-show-encoder=true
+processes-show-gpu-memory=true
+processes-show-gpu=true
+processes-show-id=true
+processes-show-memory=true
+processes-show-priority=true
+processes-show-swap=true
+processes-show-system-cpu-time=true
+processes-show-total-cpu-time=true
+processes-show-user-cpu-time=true
+processes-show-user=true
+show-graph-grids=true
+show-logical-cpus=true
 
-[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/flameshot]
-binding='<Shift><Super>s'
-command='flameshot gui'
-name='Flameshot'
+[org/gnome/papers]
+night-mode=true
+
+[org/gnome/papers/default]
+continuous=true
+dual-page=true
+dual-page-odd-left=true
+enable-spellchecking=true
+show-sidebar=true
+
+[org/gnome/settings-daemon/plugins/media-keys]
+custom-keybindings=['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/gradia/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/t3code/']
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/gradia]
+binding='<Control>Print'
+command='gradia --screenshot'
+name='Open Gradia with Screenshot'
 
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/t3code]
 binding='F24'

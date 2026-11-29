@@ -33,10 +33,7 @@ words:
   - cachyos
   - caffe
   - cascadia
-  - caskaydia
-  - ccbin
   - changeps
-  - chex
   - chouzz
   - chrislajoie
   - chsrc
@@ -45,6 +42,7 @@ words:
   - cnnic
   - cometml
   - cppcheck
+  - cpus
   - csvlens
   - cuda
   - cupy
@@ -90,10 +88,12 @@ words:
   - gitea
   - glab
   - gloga
+  - glvnd
   - goauthing
   - gotmpl
   - gpasswd
   - gping
+  - gradia
   - grdctl
   - groff
   - gruntfuggly
@@ -105,13 +105,11 @@ words:
   - httpx
   - hwatch
   - ibus
-  - icat
   - inifmt
   - inplace
   - ipykernel
   - jamief
   - jaxtyping
-  - jless
   - journalctl
   - khtml
   - kisstkondoros
@@ -132,7 +130,6 @@ words:
   - lsign
   - lsio
   - lusiadas
-  - magick
   - maketo
   - manggo
   - matthewpi
@@ -162,8 +159,6 @@ words:
   - noatime
   - noconfirm
   - nodev
-  - nofile
-  - nohup
   - nopasswd
   - noproxy
   - nosuid
@@ -174,15 +169,14 @@ words:
   - numba
   - numlock
   - numpy
-  - nvcc
   - nvenc
   - nvitop
   - nvme
-  - nvml
   - omnia
-  - optax
+  - ookla
   - orhun
   - otrust
+  - oxker
   - paru
   - peterjc
   - pgid
@@ -194,6 +188,7 @@ words:
   - prek
   - prio
   - psub
+  - ptyxis
   - pueue
   - pueued
   - puid
@@ -216,7 +211,6 @@ words:
   - repomix
   - resolv
   - resvg
-  - rtprio
   - ruamel
   - rumdl
   - rustc
@@ -242,12 +236,14 @@ words:
   - swtpm
   - sympy
   - sysupgrade
+  - tabiew
   - tailf
   - tboox
   - tchx
   - timesyncd
   - tmpl
   - tokei
+  - tokui
   - tombi
   - tomlkit
   - toolsai
@@ -255,6 +251,7 @@ words:
   - tput
   - tqdm
   - trimesh
+  - trippy
   - tsukimi
   - tsuna
   - twemoji
@@ -262,7 +259,6 @@ words:
   - udevadm
   - uefi
   - unconfigured
-  - ungrabbed
   - unhinted
   - ursky
   - usernamehw
@@ -270,6 +266,7 @@ words:
   - vdpauinfo
   - venv
   - vercel
+  - viddy
   - virsh
   - virt
   - vuetorrent

@@ -1,4 +1,4 @@
 # -*- mode: ini; -*-
 # ref: `texdoc texdoc`
 
-viewer_pdf = evince
+viewer_pdf = papers

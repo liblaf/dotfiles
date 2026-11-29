@@ -2,4 +2,4 @@
 # ref: <https://wiki.archlinux.org/title/GDM#Setup_default_monitor_settings>
 
 [Service]
-ExecStartPre = -install --backup --mode="u=rw,go=r" --preserve-timestamps --verbose '{{ .chezmoi.homeDir }}/.config/monitors.xml' '/etc/xdg/monitors.xml'
+ExecStartPre = -install --backup --mode="u=rw,go=r" --verbose '{{ .chezmoi.homeDir }}/.config/monitors.xml' '/etc/xdg/monitors.xml'

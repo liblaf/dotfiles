@@ -1,5 +1,9 @@
 #!/bin/bash
 
 function docker() {
-  newgrp docker -c "docker $*"
+  if id --groups --name | grep --word-regexp --quiet 'docker'; then
+    command docker "$@"
+  else
+    newgrp docker -c "docker $*"
+  fi
 }

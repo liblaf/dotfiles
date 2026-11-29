@@ -1,10 +1,7 @@
 # -*- mode: ini; -*-
 
-[Unit]
-JobTimeoutSec = 3 seconds
-
 [Mount]
+Options = noatime,nodev,nosuid,rw
+Type = xfs
 What = /dev/disk/by-uuid/c2295d22-106c-4fbe-9588-ec3f72152381
 Where = /mnt/PC07sda1
-Type = xfs
-Options = noatime,nodev,nosuid,rw

@@ -1,23 +1,16 @@
 {
-  "files.associations": {
-    "*.json.tmpl": "json",
-    "*.toml.tmpl": "toml"
-  },
   "files.exclude": {
+    "**/__pycache__/": true,
     "**/.ruff_cache/": true
-  },
-  "json.schemaDownload.trustedDomains": {
-    "https://models.dev/model-schema.json": true,
-    "https://opencode.ai/config.json": true
   },
   "json.schemas": [
     {
-      "fileMatch": ["daemon.json.tmpl"],
+      "fileMatch": ["**/exact_etc/exact_docker/daemon.json"],
       "url": "https://www.schemastore.org/dockerd.json"
     }
   ],
   "shellcheck.ignorePatterns": {
+    "**/remove_*": true,
     "**/symlink_*": true
-  },
-  "xml.catalogs": [".vscode/catalog.xml"]
+  }
 }

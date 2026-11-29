@@ -1,6 +1,5 @@
 packages:
   npm:
-    - "@bitwarden/cli"
     - "@liblaf/cspell-init"
     - "@liblaf/sub-store"
     - ccusage

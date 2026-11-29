@@ -3,13 +3,10 @@
 
 [Unit]
 Description = Automatically refresh %i mirror lists
-Wants = network-online.target
-After = network-online.target
 
 [Timer]
-OnBootSec = 10min
-RandomizedDelaySec = 30s
-OnUnitActiveSec = 5d
+OnCalendar = *-*-01,11,21 00:00:00
+RandomizedOffsetSec = 10d
 Persistent = true
 
 [Install]

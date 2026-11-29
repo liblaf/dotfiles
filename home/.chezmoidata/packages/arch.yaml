@@ -2,16 +2,15 @@ packages:
   arch:
     - 3dslicer
     - 7zip
-    - ansible
     - antigravity-cli
     - arch4edu-keyring
     - archlinuxcn-keyring
     - argc
     - aria2
     - auth-thu-bin
-    - bandwhich
     - bear
     - biber
+    - binary
     - blender
     - bun
     - caddy
@@ -20,13 +19,16 @@ packages:
     - chaotic-mirrorlist
     - chezmoi
     - chsrc-bin
+    - cine
     - claude-code
     - cmake
     - codexbar-cli
+    - collision
     - compsize
     - cppcheck
     - cross
     - csvlens
+    - curtail
     - dasel-bin
     - ddcutil # < gnome-shell-extension-display-brightness-ddcutil-git
     - difftastic
@@ -36,15 +38,17 @@ packages:
     - doggo
     - downgrade
     - doxygen
-    - drawio-desktop
+    - dua-cli
     - earlyoom
+    - extension-manager
+    - eyedropper
     - faceform-wrap
     - fio
     - firewalld
-    - flameshot
     - flatseal
     - fnox-bin
     - freeze-bin
+    - fx
     - gdu
     - geekbench
     - ghostty
@@ -58,6 +62,7 @@ packages:
     - gnome-browser-connector
     - gnome-remote-desktop
     - gnome-shell-extension-appindicator
+    - gnome-shell-extension-bing-wallpaper
     - gnome-shell-extension-copyous
     - gnome-shell-extension-dash-to-dock
     - gnome-shell-extension-vitals
@@ -66,24 +71,24 @@ packages:
     - go
     - go-yq
     - gping
+    - gradia
+    - graphs
     - gum
     - haruna
     - helix
+    - hieroglyphic
     - htop
-    - httpie
     - hunspell-en_us # < ibus-typing-booster: en_US dictionary
     - hwatch
     - hyperfine
     - ibus-libpinyin
     - ibus-rime
     - ibus-typing-booster
+    - identity
     - inkscape
-    - jless
-    - jnv
     - journalctl-desktop-notification
     - jq
-    - just
-    - kitty
+    - junction
     - lazydocker
     - libva-utils # VA-API
     - libvirt
@@ -91,27 +96,23 @@ packages:
     - lnav
     - lshw
     - manggo
-    - markdownlint-cli
-    - micromamba
     - microsoft-edge-stable-bin
     - mihomo-smart-bin
-    - miniconda3
     - miniserve
     - mise
-    - mission-center
     - mkdocstrings
     - mpv
-    - mtr
     - nautilus-code-git
-    - nautilus-open-any-terminal
     - netdata
     - nmap
     - nodejs-lts-krypton
     - noto-fonts-extra
     - npm
     - nvme-cli
+    - obfuscate
     - obs-studio
     - obsidian
+    - ookla-speedtest-bin
     - openai-codex
     - openbsd-netcat # < libvirt: for remote management over SSH
     - opencode
@@ -119,7 +120,10 @@ packages:
     - otf-monaspace-nerd
     - ouch
     - ov-bin
+    - oxker
     - pandoc-bin # extra/pandoc-cli depends on so many packages
+    - paper-clip
+    - papers
     - paraview
     - paru
     - perl-file-homedir # < texlive-binextra: for latexindent
@@ -131,13 +135,11 @@ packages:
     - prek
     - prettier
     - pueue
-    - pyright
     - python-anyio
     - python-attrs
     - python-beautifulsoup4
     - python-build
     - python-cachetools
-    - python-chex
     - python-cpplint
     - python-cytoolz
     - python-einops
@@ -153,17 +155,13 @@ packages:
     - python-hypothesis
     - python-icecream
     - python-ipykernel
-    - python-jax
     - python-jaxtyping
     - python-joblib
-    - python-lazy-loader
     - python-msgspec
     - python-networkx
     - python-nox
     - python-numpy
-    - python-optax
     - python-pandas
-    - python-passlib # < ansible-core: crypt values for vars_prompt
     - python-pendulum
     - python-pipx
     - python-platformdirs
@@ -202,6 +200,7 @@ packages:
     - rbw-enhanced
     - rclone
     - remmina
+    - resources
     - restic
     - restic-browser-bin
     - resticprofile
@@ -209,27 +208,32 @@ packages:
     - rime-ice-pinyin-git
     - rime-wanxiang-gram-zh-hans
     - ruff
+    - rustnet
     - rustup
     - sccache
     - seahorse
     - shellcheck-static # static version not depending on GHC libraries
     - shfmt
     - smartmontools
+    - sniffnet
     - somo
-    - speedtest-cli
     - sshfs
-    - sshpass # < ansible-core: for ssh connections with password
     - starship
+    - switcheroo
     - swtpm # < libvirt: TPM emulator support
     - t3code-bin
+    - tabiew
     - tailscale
     - telegram-desktop
     - texlive
     - texlive-langchinese
     - texlive-langenglish
+    - textpieces
     - tokei
+    - tokui-bin
     - tombi
     - trash-cli
+    - trippy
     - ttf-cascadia-code-nerd
     - ttf-maplemononormal-nf-cn-unhinted
     - ttf-mona-sans
@@ -239,13 +243,15 @@ packages:
     - ty
     - usage # < mise: completion support
     - uv
+    - valuta
     - vcpkg
     - vdpauinfo # VDPAU
     - ventoy-bin
     - vhs
+    - viddy
+    - video-trimmer
     - virt-manager
     - visual-studio-code-bin
-    - vlc
     - vulkan-tools # Vulkan
     - wireguard-tools
     - wl-clipboard

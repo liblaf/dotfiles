@@ -1,7 +1,7 @@
 # -*- mode: ini; -*-
 
-[Install]
-WantedBy = multi-user.target
-
 [Automount]
 Where = /mnt/PC07sda1
+
+[Install]
+WantedBy = multi-user.target

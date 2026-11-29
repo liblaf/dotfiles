@@ -2,6 +2,9 @@
 {
 	# <https://github.com/CaddyBuilds/caddy-cloudflare#configuration>
 	acme_dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+	servers {
+		trusted_proxies static 127.0.0.1/8 ::1
+	}
 }
 
 http://codexbar.tailf887c9.ts.net:61372 {

@@ -9,24 +9,22 @@ if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
 fi
 
 readonly extensions_to_install=(
-  BingWallpaper@ineffable-gmail.com
-  codex-usage-indicator@stone.dev
+  codex-meter@slobbe.github.io
   display-brightness-ddcutil@themightydeity.github.com
   lockkeys@vaina.lt
 )
 gext install "${extensions_to_install[@]}"
 
 readonly extensions_to_enable=(
-  # pre-installed
-  drive-menu@gnome-shell-extensions.gcampax.github.com
-  screenshot-window-sizer@gnome-shell-extensions.gcampax.github.com
-
-  # system
+  # /system
   appindicatorsupport@rgcjonas.gmail.com
+  BingWallpaper@ineffable-gmail.com
   copyous@boerdereinar.dev
   dash-to-dock@micxgx.gmail.com
+  drive-menu@gnome-shell-extensions.gcampax.github.com
+  screenshot-window-sizer@gnome-shell-extensions.gcampax.github.com
   Vitals@CoreCoding.com
-
+  # /user
   "${extensions_to_install[@]}"
 )
 gext enable "${extensions_to_enable[@]}"

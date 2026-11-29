@@ -12,7 +12,7 @@ function main() {
   local -ar files=("${argc_files[@]:?}")
   if has toml-sort; then
     toml-sort --in-place --all -- "${files[@]}"
-    sed --expression='s/# :schema /#:schema /g' --in-place -- "${files[@]}"
+    sed --expression='s/^# :schema /#:schema /' --follow-symlinks --in-place -- "${files[@]}"
   fi
   if has tombi; then
     tombi format -- "${files[@]}"

@@ -1,0 +1,8 @@
+# -*- mode: ini; -*-
+
+[Automount]
+TimeoutIdleSec = 10min
+Where = /mnt/DATA41/Users3/liqin
+
+[Install]
+WantedBy = multi-user.target

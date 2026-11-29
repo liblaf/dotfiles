@@ -1,4 +1,6 @@
-{
-  "username": "{{ (rbw "Tsinghua").data.username }}",
-  "password": "{{ (rbw "Tsinghua").data.password }}"
-}
+{{
+  dict
+  "username" (rbw "Tsinghua").data.username
+  "password" (rbw "Tsinghua").data.password
+  | toPrettyJson
+}}
