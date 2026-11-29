@@ -1,0 +1,7 @@
+# -*- mode: fish; -*-
+
+fish_add_path --global --path ~/.local/bin ~/.bun/bin ~/.pixi/bin
+
+# {{ range $k, $v := .environment }}
+set --global --export '{{ $k }}' '{{ $v }}'
+# {{ end }}

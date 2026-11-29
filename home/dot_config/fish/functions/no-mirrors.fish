@@ -1,6 +1,6 @@
 function no-mirrors --wraps="env" --description="Run a command bypassing configured package/tool mirrors"
     # Bypass mirrors configured in environment.d, bunfig.toml, go/env, mise/config.toml, pip.conf, uv.toml, and npmrc.
-    # - Rustup: https://rust-lang.github.io/rustup/environment-variables.html (set via environment.d/rust.conf)
+    # - Rustup: https://rust-lang.github.io/rustup/environment-variables.html (set via environment.d/environment.conf)
     # - Bun: https://bun.com/docs/runtime/bunfig
     # - Go: https://go.dev/ref/mod#environment-variables
     # - mise: https://mise.jdx.dev/configuration/settings.html#node-mirror_url
