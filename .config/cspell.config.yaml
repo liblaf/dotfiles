@@ -19,6 +19,7 @@ words:
   - alpm
   - anyio
   - archlinuxcn
+  - archs
   - atztogo
   - autodeps
   - avahi
@@ -136,6 +137,7 @@ words:
   - mkdocs
   - mkdocstrings
   - mkhl
+  - msdl
   - msys
   - mteam
   - multicd

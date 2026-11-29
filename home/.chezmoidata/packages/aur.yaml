@@ -9,6 +9,7 @@ packages:
     - journalctl-desktop-notification
     - manggo
     - mihomo-smart-bin
+    - msdl-bin
     - ookla-speedtest-bin
     - ov-bin
     - python-cpplint
@@ -19,3 +20,4 @@ packages:
     - win11fonts-auto
     - wps-office-365 # Flatpak can open duplicate windows in integrated mode
     - wps-office-365-fonts
+    - xq-bin

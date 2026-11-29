@@ -43,7 +43,7 @@ show-weekdate=true
 automatic-timezone=true
 
 [org/gnome/desktop/input-sources]
-sources=[('ibus', 'typing-booster'), ('ibus', 'rime')]
+sources=[('ibus', 'rime'), ('ibus', 'typing-booster'), ('xkb', 'us')]
 
 [org/gnome/desktop/interface]
 clock-format='24h'
@@ -213,6 +213,7 @@ fixed-widths=false
 # Icon style: GNOME
 icon-style=1
 include-static-gpu-info=false
+monitor-cmd='missioncenter'
 network-public-ip-interval=15
 position-in-panel=0
 show-gpu=true

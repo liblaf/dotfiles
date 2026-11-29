@@ -8,3 +8,45 @@ if systemd-detect-virt --quiet; then exit; fi
 
 echo '{{ (rbwFields "GitHub").GH_TOKEN.value }}' |
   gh auth login --git-protocol https --with-token
+
+function gh-clone() {
+  set -o errexit
+  set -o nounset
+  set -o pipefail
+
+  function set-pushurl() {
+    if ! cmp --silent \
+      <(git -C "$path" remote get-url --push --all 'origin') \
+      <(printf '%s\0' "$@"); then
+      git -C "$path" config unset --all 'remote.origin.pushurl' || true
+      for pushurl in "$@"; do
+        git -C "$path" remote set-url --add --push origin "$pushurl"
+      done
+    fi
+  }
+
+  local -r repository="$1"
+  case "$repository" in
+    liblaf/dotfiles) local -r path='{{ .chezmoi.workingTree }}' ;;
+    liblaf/sub-store-config) local -r path="$HOME/.config/sub-store" ;;
+    *) local -r path="$HOME/Projects/$repository" ;;
+  esac
+  if [[ ! -d "$path/.git" ]]; then
+    mkdir --parents --verbose "$(dirname -- "$path")"
+    gh repo clone "$repository" "$path"
+  fi
+  if [[ -n "$(git -C "$path" lfs ls-files --all)" ]]; then
+    local -r origin="$(git -C "$path" remote get-url 'origin')"
+    local -r user='{{ (rbw "Tsinghua").data.username }}'
+    local -r repo="${repository##*/}"
+    set-pushurl "$origin" "ssh://git@git.tsinghua.edu.cn/$user/$repo.git"
+  fi
+}
+export -f gh-clone
+
+readarray -t repos < <(
+  gh api '/user/repos' \
+    --jq '.[] | .full_name' \
+    --paginate
+)
+parallel --bar --color-failed --jobs 8 gh-clone ::: "${repos[@]}"
