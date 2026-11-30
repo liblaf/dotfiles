@@ -1,0 +1,48 @@
+# -*- mode: yaml; -*-
+
+# Behavior > Status bar > ✅ Show external IP
+status_bar_external_ip: true
+# Behavior > ✅ Log performance warnings
+performance_warning: true
+
+# Downloads > ✅ Pre-allocate disk space for all files
+preallocate_all: true
+# Downloads > Saving Management > Default Torrent Management Mode: Automatic
+auto_tmm_enabled: true
+# Downloads > Saving Management > When Torrent Category changed: Relocate torrent
+torrent_changed_tmm_enabled: true
+# Downloads > Saving Management > When Default Save Path changed: Relocate affected torrent
+save_path_changed_tmm_enabled: true
+# Downloads > Saving Management > When Category Save Path changed: Relocate affected torrent
+category_changed_tmm_enabled: true
+# Downloads > Saving Management > Default Save Path: `/mnt/PC07sda1/qbittorrent/Downloads`
+save_path: /mnt/PC07sda1/qbittorrent/Downloads
+
+# Connection > Listening Port > Port used for incoming connections: `63722`
+listen_port: 63722
+# Connection > Listening Port > ❌ Use UPnP / NAT-PMP port forwarding from my router
+upnp: false
+
+# WebUI > Web User Interface (Remote control) > Port: `8080`
+web_ui_port: 8080
+# WebUI > Web User Interface (Remote control) > ❌ Use UPnP / NAT-PMP to forward the port from my router
+web_ui_upnp: false
+# WebUI > Web User Interface (Remote control) > Authentication > User > Username: `{{ (rbw "qBittorrent").data.username }}`
+web_ui_username: '{{ (rbw "qBittorrent").data.username }}'
+# WebUI > Web User Interface (Remote control) > Authentication > User > Password: `{{ (rbw "qBittorrent").data.password }}`
+web_ui_password: '{{ (rbw "qBittorrent").data.password }}'
+# WebUI > Web User Interface (Remote control) > Authentication > ✅ Bypass authentication for clients on localhost
+bypass_local_auth: true
+# WebUI > Web User Interface (Remote control) > Authentication > ✅ Bypass authentication for clients in whitelisted IP subnets
+bypass_auth_subnet_whitelist_enabled: true
+bypass_auth_subnet_whitelist: |-
+  100.64.0.0/10
+  fd7a:115c:a1e0::/48
+# WebUI > Web User Interface (Remote control) > Security > ✅ Enable Host header validation
+web_ui_host_header_validation_enabled: true
+# WebUI > Web User Interface (Remote control) > Security > ✅ Enable Host header validation > Server domains: `localhost; qbt.liblaf.me`
+web_ui_domain_list: localhost; qbt.liblaf.me
+# WebUI > Web User Interface (Remote control) > ✅ Enable reverse proxy support
+web_ui_reverse_proxy_enabled: true
+# WebUI > Web User Interface (Remote control) > ✅ Enable reverse proxy support > Trusted proxies list: `127.0.0.0/8; ::1/128`
+web_ui_reverse_proxies_list: 127.0.0.0/8; ::1/128

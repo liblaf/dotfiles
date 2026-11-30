@@ -1,4 +1,5 @@
 # ref: <file:///usr/share/doc/topgrade/config.example.toml>
+# ref: <https://github.com/topgrade-rs/topgrade/blob/main/config.example.toml>
 
 [misc]
 # Show the reason for skipped steps (default: false)

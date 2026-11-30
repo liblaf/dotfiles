@@ -5,7 +5,7 @@ set -o nounset
 set -o pipefail
 
 # {{ include ".snippets/has-nvidia.sh" }}
-# {{ output "chwd" "--version" | sha256sum }}
+# chwd --version: {{ output "chwd" "--version" | trim }}
 
 sudo chwd --autoconfigure --ai_sdk
 

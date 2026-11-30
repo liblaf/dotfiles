@@ -1,0 +1,46 @@
+#!/bin/bash
+# -*- mode: sh; -*-
+set -o errexit
+set -o nounset
+set -o pipefail
+
+# {{ if .server }}
+
+sudo systemctl --now enable qbittorrent-nox.service
+
+preferences="$(
+  cat << 'EOF'
+{{ includeTemplate "qBittorrent.yaml.tmpl" . | fromYaml | toJson }}
+EOF
+)"
+
+function qbt-set-preferences() {
+  local -r username="$1"
+  local -r password="$2"
+  xh --form --auth="$username:$password" --check-status --ignore-stdin \
+    POST ':8080/api/v2/app/setPreferences' \
+    json="$preferences"
+}
+
+curl --head --out-null --retry 3 --retry-connrefused --show-error --silent 'http://localhost:8080/'
+
+readonly username_prefix='The WebUI administrator username is: '
+username="$(
+  journalctl --unit='qbittorrent-nox.service' --invocation='0' --grep="$username_prefix" --output='cat' --lines='1' ||
+    true
+)"
+username="${username##"$username_prefix"}"
+readonly password_prefix='The WebUI administrator password was not set. A temporary password is provided for this session: '
+password="$(
+  journalctl --unit='qbittorrent-nox.service' --invocation='0' --grep="$password_prefix" --output='cat' --lines='1' ||
+    true
+)"
+password="${password##"$password_prefix"}"
+
+if [[ -z $username || -z $password ]] || ! qbt-set-preferences "$username" "$password"; then
+  username="$(yq eval '.web_ui_username' --unwrapScalar <<< "$preferences")"
+  password="$(yq eval '.web_ui_password' --unwrapScalar <<< "$preferences")"
+  qbt-set-preferences "$username" "$password"
+fi
+
+# {{ end }}

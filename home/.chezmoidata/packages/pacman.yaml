@@ -19,6 +19,7 @@ packages:
     - chezmoi
     - cine
     - claude-code
+    - cloudflared
     - cmake
     - collision
     - compsize
@@ -184,6 +185,7 @@ packages:
     - python-wurlitzer
     - python-yaml
     - qalculate-gtk
+    - qbittorrent-nox
     - qemu-full # < libvirt: QEMU/KVM support
     - rbw-enhanced
     - rclone

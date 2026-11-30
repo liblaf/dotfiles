@@ -13,10 +13,12 @@ case "$type" in
     ;;
   'uid')
     # ref: <file:///etc/login.defs>
+    # ref: <https://github.com/shadow-maint/shadow/blob/master/etc/login.defs>
     shuf --input-range='1000-60000' --head-count=1 "$@"
     ;;
   'gid')
     # ref: <file:///etc/login.defs>
+    # ref: <https://github.com/shadow-maint/shadow/blob/master/etc/login.defs>
     shuf --input-range='1000-60000' --head-count=1 "$@"
     ;;
   *)

@@ -4,4 +4,5 @@ Defaults env_keep += "EDITOR PAGER VISUAL"
 Defaults env_keep += "*_proxy *_PROXY"
 
 # ref: <file:///etc/sudoers>
+# ref: <https://github.com/sudo-project/sudo/blob/main/plugins/sudoers/sudoers.in>
 {{ .chezmoi.username }} ALL=(ALL:ALL) NOPASSWD: ALL

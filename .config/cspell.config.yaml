@@ -124,7 +124,6 @@ words:
   - lscr
   - lshw
   - lsign
-  - lsio
   - lusiadas
   - maketo
   - manggo
@@ -253,6 +252,7 @@ words:
   - uefi
   - unconfigured
   - unhinted
+  - upnp
   - ursky
   - usernamehw
   - vdpau
@@ -262,13 +262,11 @@ words:
   - viddy
   - virsh
   - virt
-  - vuetorrent
   - waka
   - wakatime
   - wanxiang
   - wcwidth
   - webdav
-  - webui
   - wemeet
   - winpr
   - xdigit
