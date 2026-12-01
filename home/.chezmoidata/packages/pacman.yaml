@@ -3,9 +3,7 @@ packages:
     - 3dslicer
     - 7zip
     - antigravity-cli
-    - arch4edu-keyring
     - archlinuxcn-keyring
-    - argc
     - aria2
     - bear
     - biber
@@ -63,7 +61,6 @@ packages:
     - gnome-shell-extension-dash-to-dock
     - gnome-shell-extension-vitals
     - gnome-shell-extensions
-    - gnome-themes-extra
     - go
     - go-yq
     - gping
@@ -75,7 +72,6 @@ packages:
     - hieroglyphic
     - htop
     - hunspell-en_us # < ibus-typing-booster: en_US dictionary
-    - hwatch
     - hyperfine
     - ibus-libpinyin
     - ibus-rime
@@ -102,7 +98,6 @@ packages:
     - noto-fonts-extra
     - npm
     - nvme-cli
-    - obfuscate
     - obs-studio
     - obsidian
     - openai-codex
@@ -111,7 +106,6 @@ packages:
     - otf-latinmodern-math
     - otf-monaspace-nerd
     - ouch
-    - oxker
     - pandoc-bin # extra/pandoc-cli depends on so many packages
     - paper-clip
     - papers

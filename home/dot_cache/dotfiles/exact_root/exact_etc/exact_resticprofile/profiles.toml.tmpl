@@ -10,86 +10,76 @@ scheduler = "systemd"
 [global.schedule-defaults]
 after-network-online = true
 ignore-on-battery = true
+lock-wait = "1h"
 permission = "system"
+priority = "background"
 
 [default]
 # Flags used by resticprofile only:
-base-dir = "{{ .chezmoi.homeDir }}"
 force-inactive-lock = true
-initialize = true
+lock = "/tmp/resticprofile-default.lock"
 # Flags passed to the restic command line:
-compression = "max"
+cleanup-cache = true
 password-file = "{{ .chezmoi.homeDir }}/.config/restic/password.txt"
 repository = "rclone:seafile:restic/{{ .chezmoi.hostname }}/"
-retry-lock = "5m"
 
 [default.env]
 RCLONE_CONFIG = "{{ .chezmoi.homeDir }}/.config/rclone/rclone.conf"
 
 [default.backup]
 # Flags used by resticprofile only:
-check-after = true
-check-before = true
-# {{ $targets := list ".codex/" ".t3/userdata/" }}
-# {{ if .server }}
-#   {{ $targets = concat $targets (list "srv/forgejo/" "srv/jellyfin/" "srv/qbittorrent/") }}
-# {{ end }}
-run-before = [
-  # {{ $marker_dir := joinPath .chezmoi.homeDir ".local/state/dotfiles/resticprofile" }}
-  # {{ range $targets }}
-  'test -f {{ joinPath $marker_dir (output "systemd-escape" "--path" (joinPath "/" .) | trim) | quote }}',
-  # {{ end }}
-]
 schedule = "hourly"
 source = [
-  ".codex/",
-  ".t3/userdata/",
+  "{{ .chezmoi.homeDir }}/.codex/",
+  "{{ .chezmoi.homeDir }}/.t3/userdata/",
   # {{ if .server }}
-  "srv/forgejo/",
-  "srv/jellyfin/",
-  "srv/qbittorrent/"
+  "{{ .chezmoi.homeDir }}/srv/jellyfin/",
+  "/var/lib/qbittorrent/",
   # {{ end }}
 ]
-source-base = "{{ .chezmoi.homeDir }}"
-source-relative = true
 # Flags passed to the restic command line:
 exclude = [
-  ".codex/.tmp/",
-  ".codex/cache/",
-  ".codex/ipc/",
-  ".codex/mcp-oauth-locks/",
-  ".codex/node_repl/",
-  ".codex/plugins/linux-runtime-cache/",
-  ".codex/shell_snapshots/",
-  ".codex/thread-writer-locks/",
-  ".codex/tmp/",
-  ".codex/worktrees/",
-  ".t3/userdata/antigravity-tmp/",
-  ".t3/userdata/model-manifest.json",
-  ".t3/userdata/opencode-servers/",
-  ".t3/userdata/server-owner.sqlite*",
-  ".t3/userdata/server-runtime.json",
-  ".t3/userdata/shell-environment-cache.json*",
-  "srv/forgejo/data/gitea/repo-archive/",
-  "srv/forgejo/data/gitea/tmp/",
-  "srv/forgejo/data/gitea/uploads/",
-  "srv/jellyfin/config/.cache/",
-  "srv/jellyfin/config/cache/",
-  "srv/jellyfin/config/data/transcodes/",
-  "srv/qbittorrent/config/.cache/qBittorrent/",
+  "{{ .chezmoi.homeDir }}/.codex/.tmp/",
+  "{{ .chezmoi.homeDir }}/.codex/cache/",
+  "{{ .chezmoi.homeDir }}/.codex/ipc/",
+  "{{ .chezmoi.homeDir }}/.codex/mcp-oauth-locks/",
+  "{{ .chezmoi.homeDir }}/.codex/node_repl/",
+  "{{ .chezmoi.homeDir }}/.codex/plugins/linux-runtime-cache/",
+  "{{ .chezmoi.homeDir }}/.codex/shell_snapshots/",
+  "{{ .chezmoi.homeDir }}/.codex/thread-writer-locks/",
+  "{{ .chezmoi.homeDir }}/.codex/tmp/",
+  "{{ .chezmoi.homeDir }}/.codex/worktrees/",
+  "{{ .chezmoi.homeDir }}/.t3/userdata/antigravity-tmp/",
+  "{{ .chezmoi.homeDir }}/.t3/userdata/model-manifest.json",
+  "{{ .chezmoi.homeDir }}/.t3/userdata/opencode-servers/",
+  "{{ .chezmoi.homeDir }}/.t3/userdata/server-owner.sqlite*",
+  "{{ .chezmoi.homeDir }}/.t3/userdata/server-runtime.json",
+  "{{ .chezmoi.homeDir }}/.t3/userdata/shell-environment-cache.json*",
+  "{{ .chezmoi.homeDir }}/srv/jellyfin/config/.cache/",
+  "{{ .chezmoi.homeDir }}/srv/jellyfin/config/cache/",
+  "{{ .chezmoi.homeDir }}/srv/jellyfin/config/data/transcodes/",
+  "/var/lib/qbittorrent/.cache/",
 ]
+exclude-caches = true
 one-file-system = true
-tag = ["schedule"]
+tag = ["schedule", 'install:{{ output "stat" "--format=%W" "/" | trim | atoi | date "2006-01-02" }}']
+
+[default.check]
+# Flags used by resticprofile only:
+schedule = "*-*-* 01:15:00"
+# Flags passed to the restic command line:
+read-data-subset = "1G"
 
 [default.forget]
 # Flags used by resticprofile only:
-schedule = "weekly"
+schedule = "*-*-* 00:15:00"
 # Flags passed to the restic command line:
-keep-within-daily = "7d"
-keep-within-hourly = "1d"
-keep-within-monthly = "12m"
-keep-within-weekly = "1m"
-keep-within-yearly = "10y"
+host = true
+keep-daily = 7
+keep-hourly = 24
+keep-monthly = 12
+keep-weekly = 4
+keep-yearly = "unlimited"
+max-repack-size = "10G"
 prune = true
-repack-uncompressed = true
 tag = ["schedule"]

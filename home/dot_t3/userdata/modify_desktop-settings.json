@@ -9,4 +9,4 @@ yq eval-all '. as $item ireduce ({}; . * $item )' \
   --input-format json \
   --output-format json \
   - \
-  "$CHEZMOI_SOURCE_DIR/.snippets/t3-desktop-settings.json"
+  "$CHEZMOI_SOURCE_DIR/.snippets/t3/desktop-settings.json"

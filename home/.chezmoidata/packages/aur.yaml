@@ -6,16 +6,19 @@ packages:
     - faceform-wrap
     - fnox-bin
     - freeze-bin
+    - hunk
     - journalctl-desktop-notification
     - manggo
     - mihomo-smart-bin
     - msdl-bin
     - ookla-speedtest-bin
     - ov-bin
+    - oxker-bin
     - python-cpplint
     - restic-browser-bin
     - t3code-bin
     - tokui-bin
+    - try-rs-bin
     - ttf-ms-win11-fod-wu
     - win11fonts-auto
     - wps-office-365 # Flatpak can open duplicate windows in integrated mode

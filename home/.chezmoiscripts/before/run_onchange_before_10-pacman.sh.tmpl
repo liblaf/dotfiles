@@ -13,7 +13,7 @@ sudo install --verbose \
   "$SOURCE_ROOT/exact_usr/exact_local/exact_bin/executable_direct.sh" \
   '/usr/local/bin/direct.sh'
 
-for repo in arch4edu archlinuxcn chaotic-aur; do
+for repo in archlinuxcn chaotic-aur; do
   case "$repo" in
     'chaotic-aur') mirrorlist='/etc/pacman.d/chaotic-mirrorlist' ;;
     *) mirrorlist="/etc/pacman.d/$repo-mirrorlist" ;;
@@ -28,11 +28,6 @@ sudo install --mode='u=rw,go=r' --verbose \
 
 sudo pacman-key --init
 
-# ref: <https://github.com/arch4edu/arch4edu/wiki/Add-arch4edu-to-your-Archlinux>
-sudo pacman-key --recv-keys 7931B6D628C8D3BA
-sudo pacman-key --finger 7931B6D628C8D3BA
-sudo pacman-key --lsign-key 7931B6D628C8D3BA
-
 # ref: <https://aur.chaotic.cx/docs>
 sudo pacman-key --recv-key 3056513887B78AEB --keyserver keyserver.ubuntu.com
 sudo pacman-key --lsign-key 3056513887B78AEB
@@ -45,7 +40,6 @@ if pacman --query --explicit --quiet |
 fi
 
 sudo pacman --sync --noconfirm --needed --sysupgrade --refresh - << 'EOF'
-arch4edu-keyring
 archlinuxcn-keyring
 chaotic-keyring
 shelly

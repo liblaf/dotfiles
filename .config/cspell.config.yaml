@@ -13,13 +13,13 @@ ignoreRandomStrings: true
 maxFileSize: 32KB
 useGitignore: true
 words:
-  - adwaita
   - alerta
   - aliyun
   - alpm
   - anyio
   - archlinuxcn
   - archs
+  - atoi
   - atztogo
   - autodeps
   - avahi
@@ -83,7 +83,6 @@ words:
   - getid
   - gext
   - ghostty
-  - gitea
   - glab
   - gloga
   - glvnd
@@ -100,7 +99,6 @@ words:
   - gvariant
   - haruna
   - httpx
-  - hwatch
   - ibus
   - inifmt
   - inplace
@@ -169,7 +167,6 @@ words:
   - nvme
   - omnia
   - ookla
-  - orhun
   - oxker
   - pamac
   - paru
@@ -249,6 +246,7 @@ words:
   - trizen
   - twemoji
   - uaccess
+  - udisksctl
   - uefi
   - unconfigured
   - unhinted
@@ -269,7 +267,6 @@ words:
   - webdav
   - wemeet
   - winpr
-  - xdigit
   - xdist
   - xmake
   - yazi

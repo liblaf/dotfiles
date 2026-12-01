@@ -19,7 +19,7 @@ function install-cachyos() {
   pushd "$MOUNTPOINT/iso/"
   local -r version="$(
     xhs --check-status --follow --ignore-stdin GET 'https://cachyos.org/versions.json' |
-      yq eval '.desktopISOVersion'
+      yq eval '.desktopISOVersion' --exit-status --unwrapScalar
   )"
   xhs --output="cachyos-desktop-linux-$version.iso.sha256" \
     --download --check-status --follow --ignore-stdin \
@@ -31,7 +31,7 @@ function install-cachyos() {
 
 function install-mihomo() {
   mkdir --parents --verbose -- "$MOUNTPOINT/mihomo/"
-  cp --archive --no-target-directory '/etc/mihomo/' "$MOUNTPOINT/mihomo/"
+  cp --dereference --recursive --no-target-directory --verbose '/etc/mihomo/' "$MOUNTPOINT/mihomo/"
   install --verbose "$(type -P mihomo)" "$MOUNTPOINT/mihomo/mihomo"
 }
 
@@ -44,7 +44,7 @@ function install-windows() {
   )"
   local -r id="$(
     xhs --check-status --follow --ignore-stdin GET 'https://msdl.tech-latest.com/data/products.json' |
-      yq eval --exit-status --unwrapScalar '
+      yq eval '
         to_entries[]
         | select(
             .value.name != "*China*"
@@ -52,13 +52,15 @@ function install-windows() {
             and (.value.archs | contains(["x64"]))
           )
         | .key
-      '
+      ' --exit-status --unwrapScalar
   )"
-  local -r MSDL_NO_TELEMETRY=1 MSDL_NO_CONTRIBUTE=1
-  export MSDL_NO_TELEMETRY MSDL_NO_CONTRIBUTE
   local url=''
+  local tries=0
   until [[ -n $url ]]; do
-    url="$(: | msdl --id "$id" --lang 'English')" || true
+    if ((++tries > 3)); then
+      return 1
+    fi
+    url="$(: | MSDL_NO_TELEMETRY=1 MSDL_NO_CONTRIBUTE=1 msdl --id "$id" --lang 'English')" || true
   done
   local -r filename="$(
     python - "$url" << 'PY'
@@ -76,6 +78,9 @@ PY
 
 function main() {
   local -r MOUNTPOINT="${1:-"/run/media/$USER/Ventoy"}"
+  if (("$#" == 0)) && ! mountpoint --quiet "$MOUNTPOINT"; then
+    udisksctl mount --block-device '/dev/disk/by-label/Ventoy'
+  fi
   mountpoint "$MOUNTPOINT"
   export MOUNTPOINT
   for name in arch cachyos mihomo windows; do
@@ -88,7 +93,11 @@ function main() {
 function _download() {
   local -r output="$1"
   local -r url="$2"
-  until sha256sum --check --status --strict "$output.sha256"; do
+  local tries=0
+  until sha256sum --check --strict "$output.sha256"; do
+    if ((++tries > 3)); then
+      return 1
+    fi
     xhs --output="$output.download" --download --check-status --follow --ignore-stdin GET "$url"
     mv --verbose "$output.download" "$output"
   done

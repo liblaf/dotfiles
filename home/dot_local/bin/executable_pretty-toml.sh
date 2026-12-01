@@ -1,5 +1,4 @@
 #!/bin/bash
-# @arg files+
 set -o errexit
 set -o nounset
 set -o pipefail
@@ -9,7 +8,7 @@ function has() {
 }
 
 function main() {
-  local -ar files=("${argc_files[@]:?}")
+  local -ar files=("${@}")
   if has toml-sort; then
     toml-sort --in-place --all -- "${files[@]}"
     sed --expression='s/^# :schema /#:schema /' --follow-symlinks --in-place -- "${files[@]}"
@@ -20,4 +19,4 @@ function main() {
   fi
 }
 
-eval "$(argc --argc-eval "$0" "$@")"
+main "$@"
