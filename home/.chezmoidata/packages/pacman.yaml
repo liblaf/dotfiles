@@ -11,6 +11,7 @@ packages:
     - blender
     - bun
     - caddy
+    - cc-switch
     - ccache
     - chaotic-keyring
     - chaotic-mirrorlist
