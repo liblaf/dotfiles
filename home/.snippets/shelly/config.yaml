@@ -1,3 +1,4 @@
 # ref: <https://www.seafoam-labs.org/shelly-alpm/docs/config/#cli-configuration-configjson>
 
 ProgressBarStyle: Pacman
+AutoConfirmCacheClean: true
