@@ -7,6 +7,8 @@ performance_warning: true
 
 # Downloads > ✅ Pre-allocate disk space for all files
 preallocate_all: true
+# Downloads > ✅ Append .!qB extension to incomplete files
+incomplete_files_ext: true
 # Downloads > Saving Management > Default Torrent Management Mode: Automatic
 auto_tmm_enabled: true
 # Downloads > Saving Management > When Torrent Category changed: Relocate torrent
@@ -22,6 +24,14 @@ save_path: /mnt/PC07sda1/qbittorrent/Downloads
 listen_port: 63722
 # Connection > Listening Port > ❌ Use UPnP / NAT-PMP port forwarding from my router
 upnp: false
+# Connection > Connections Limits > ❌ Global maximum number of connections
+max_connec: -1
+# Connection > Connections Limits > ❌ Maximum number of connections per torrent
+max_connec_per_torrent: -1
+# Connection > Connections Limits > ❌ Global maximum number of upload slots
+max_uploads: -1
+# Connection > Connections Limits > ❌ Maximum number of upload slots per torrent
+max_uploads_per_torrent: -1
 
 # WebUI > Web User Interface (Remote control) > Port: `8080`
 web_ui_port: 8080

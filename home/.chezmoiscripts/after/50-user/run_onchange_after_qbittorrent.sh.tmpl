@@ -8,18 +8,19 @@ set -o pipefail
 
 sudo systemctl --now enable qbittorrent-nox.service
 
-preferences="$(
-  cat << 'EOF'
-{{ includeTemplate "qBittorrent.yaml.tmpl" . | fromYaml | toJson }}
-EOF
-)"
-
-function qbt-set-preferences() {
+function qbt-configure() {
   local -r username="$1"
   local -r password="$2"
   xh --form --auth="$username:$password" --check-status --ignore-stdin \
+    POST ':8080/api/v2/clientdata/store' \
+    data=@/dev/stdin << 'EOF' || return
+{{ include ".snippets/qbittorrent/web_clientdata.yaml" | fromYaml | toJson }}
+EOF
+  xh --form --auth="$username:$password" --check-status --ignore-stdin \
     POST ':8080/api/v2/app/setPreferences' \
-    json="$preferences"
+    json=@/dev/stdin << 'EOF'
+{{ includeTemplate "qbittorrent/qBittorrent.yaml.tmpl" . | fromYaml | toJson }}
+EOF
 }
 
 curl --head --out-null --retry 3 --retry-connrefused --show-error --silent 'http://localhost:8080/'
@@ -37,10 +38,8 @@ password="$(
 )"
 password="${password##"$password_prefix"}"
 
-if [[ -z $username || -z $password ]] || ! qbt-set-preferences "$username" "$password"; then
-  username="$(yq eval '.web_ui_username' --unwrapScalar <<< "$preferences")"
-  password="$(yq eval '.web_ui_password' --unwrapScalar <<< "$preferences")"
-  qbt-set-preferences "$username" "$password"
+if [[ -z $username || -z $password ]] || ! qbt-configure "$username" "$password"; then
+  qbt-configure '{{ (rbw "qBittorrent").data.username }}' '{{ (rbw "qBittorrent").data.password }}'
 fi
 
 # {{ end }}
