@@ -112,6 +112,7 @@ words:
   - kohler
   - konsole
   - koofr
+  - labarba
   - lessutfchardef
   - liblaf
   - libva
@@ -120,7 +121,6 @@ words:
   - lkrms
   - lldb
   - lnav
-  - lscr
   - lshw
   - lsign
   - lusiadas
@@ -163,7 +163,6 @@ words:
   - numba
   - numlock
   - numpy
-  - nvenc
   - nvitop
   - nvme
   - omnia
@@ -172,7 +171,6 @@ words:
   - pamac
   - paru
   - peterjc
-  - pgid
   - pikaur
   - pipx
   - pkgs
@@ -186,7 +184,6 @@ words:
   - ptyxis
   - pueue
   - pueued
-  - puid
   - punct
   - pycache
   - pydantic

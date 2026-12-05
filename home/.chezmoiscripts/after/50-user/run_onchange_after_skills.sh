@@ -18,6 +18,7 @@ function skills-add() {
 
 skills remove --global --yes --all
 
+skills-add 'labarba/sciwrite' --skill 'sciwrite'
 skills-add 'liblaf/cherries'
 skills-add 'liblaf/skills'
 skills-add 'steipete/codexbar' --skill 'codexbar'
