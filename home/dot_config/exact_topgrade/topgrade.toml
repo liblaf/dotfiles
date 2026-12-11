@@ -2,9 +2,8 @@
 # ref: <https://github.com/topgrade-rs/topgrade/blob/main/config.example.toml>
 
 [misc]
-# Show the reason for skipped steps (default: false)
-# This has no effect if the "only" option is specified
-show_skipped = true
+# Disable specific steps - same options as the command line flag
+disable = ["antigravity_cli", "conda", "mamba", "pnpm", "vcpkg"]
 
 # Cleanup temporary or old files (default: false)
 cleanup = true

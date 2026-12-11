@@ -189,6 +189,7 @@ packages:
     - restic
     - resticprofile
     - resvg # < yazi: for SVG preview
+    - retry
     - rime-ice-pinyin-git
     - rime-wanxiang-gram-zh-hans
     - ruff
