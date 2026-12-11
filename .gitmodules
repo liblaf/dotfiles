@@ -1,0 +1,3 @@
+[submodule "home/submodules/skills"]
+path = home/submodules/skills
+url = https://github.com/liblaf/skills.git
