@@ -4,13 +4,7 @@ set -o nounset
 set -o pipefail
 
 readonly config_file='/etc/mihomo/config.yaml'
-url=$(awk '
-  NR == 1 {
-    if ($1 == "#SUBSCRIBED" && NF == 2)
-      print $2
-    exit
-  }
-' "$config_file")
+url="$(yq eval '.subscribe-url' "$config_file")"
 if [[ -z $url ]]; then
   echo "Subscription URL not found in '$config_file'"
   exit 1
@@ -19,8 +13,9 @@ tmpfile="$(mktemp --suffix='.yaml')"
 xhs --output "$tmpfile" --download GET "$url"
 
 port="$(gsettings get org.gnome.system.proxy.https port)"
-export port
-yq eval '.mixed-port=env(port)' "$tmpfile" --inplace
+qbt_uid="$(id --user qbt)"
+export port qbt_uid
+yq eval '.mixed-port = env(port) | .tun.exclude-uid += [env(qbt_uid)]' "$tmpfile" --inplace
 
 mihomo -f "$tmpfile" -t
 sudo cp --verbose "$tmpfile" "$config_file"
