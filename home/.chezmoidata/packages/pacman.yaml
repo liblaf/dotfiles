@@ -8,6 +8,7 @@ packages:
     - bear
     - biber
     - binary
+    - biome
     - blender
     - bun
     - caddy
@@ -17,6 +18,7 @@ packages:
     - chaotic-mirrorlist
     - chezmoi
     - cine
+    - clang
     - claude-code
     - cloudflared
     - cmake
@@ -64,6 +66,7 @@ packages:
     - gnome-shell-extensions
     - go
     - go-yq
+    - golangci-lint
     - gping
     - gradia
     - graphs
@@ -84,13 +87,16 @@ packages:
     - lazydocker
     - libva-utils # VA-API
     - libvirt
+    - libxml2 # > xmllint
     - lldb
     - lnav
     - lshw
+    - luacheck
     - microsoft-edge-stable-bin
     - miniserve
     - mise
     - mkdocstrings
+    - moor
     - mpv
     - nautilus-code-git
     - netdata
@@ -206,6 +212,7 @@ packages:
     - somo
     - sshfs
     - starship
+    - stylua
     - switcheroo
     - swtpm # < libvirt: TPM emulator support
     - tabiew
@@ -243,7 +250,9 @@ packages:
     - xdg-terminal-exec
     - xh
     - xmake
+    - yamllint
     - yazi
     - zellij
+    - zizmor
     - zotero
     - zoxide

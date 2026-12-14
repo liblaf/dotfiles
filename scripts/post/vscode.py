@@ -1,4 +1,5 @@
 #!/usr/bin/python
+
 import subprocess as sp
 
 DEFAULT: set[str] = {
@@ -18,7 +19,6 @@ DEFAULT: set[str] = {
     "kisstkondoros.vscode-gutter-preview",
     "lkrms.inifmt",
     "mechatroner.rainbow-csv",
-    "mikestead.dotenv",
     "mkhl.shfmt",
     "ms-vscode-remote.remote-ssh-edit",
     "ms-vscode-remote.remote-ssh",

@@ -3,11 +3,13 @@ packages:
     - auth-thu-bin
     - chsrc-bin
     - codexbar-cli
+    - dotenv-linter-bin
     - faceform-wrap
     - fnox-bin
     - freeze-bin
     - hunk
     - journalctl-desktop-notification
+    - jscpd-bin
     - manggo
     - mihomo-smart-bin
     - msdl-bin

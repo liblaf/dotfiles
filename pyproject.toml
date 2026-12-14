@@ -1,0 +1,16 @@
+#:schema https://raw.githubusercontent.com/SchemaStore/schemastore/master/src/schemas/json/pyproject.json
+
+[tool.ruff.lint]
+ignore = ["COM812", "CPY001", "D100"]
+select = ["ALL"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"home/.snippets/sitecustomize.py" = ["ANN002", "ANN003", "ANN401", "INP001", "PLC0415"]
+"scripts/post/vscode.py" = ["D103", "EXE001", "S603", "S607", "T201"]
+
+[[tool.ty.overrides]]
+analysis.allowed-unresolved-imports = ["icecream", "liblaf.icecream"]
+include = ["home/.snippets/sitecustomize.py"]
