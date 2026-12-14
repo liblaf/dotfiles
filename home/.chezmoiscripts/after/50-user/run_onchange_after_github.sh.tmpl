@@ -4,6 +4,8 @@ set -o errexit
 set -o nounset
 set -o pipefail
 
+gh extension install 'github/gh-actions-lock'
+
 if systemd-detect-virt --quiet; then exit; fi
 
 echo '{{ (rbwFields "GitHub").GH_TOKEN.value }}' |
