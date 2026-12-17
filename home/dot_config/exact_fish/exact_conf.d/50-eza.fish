@@ -1,5 +1,4 @@
 if status is-interactive
-    and type --query eza
     # ref: <https://github.com/CachyOS/cachyos-fish-config/blob/main/cachyos-config.fish>
     # Replace ls with eza
     alias ls='eza -al --color=always --group-directories-first --icons=always' # preferred listing

@@ -15,16 +15,6 @@ if status is-interactive
     alias ll 'ls -lh'
     alias la 'ls -lAh'
 
-    if type --query pueue
-        abbr --add r --command pueue -- status status="running"
-    end
-
-    for app in meshlab typora
-        if type --query $app
-            function $app --wraps $app --inherit-variable app
-                command $app $argv </dev/null &>/dev/null &
-                disown
-            end
-        end
-    end
+    abbr --add status --command pueue 'status status="running"'
+    abbr --add pair --command t3 'pair --tailscale --tailscale-serve-port 62183'
 end

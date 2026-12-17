@@ -1,5 +1,4 @@
 if status is-interactive
-    and type --query ov
     # ref: <https://github.com/ohmyzsh/ohmyzsh/blob/master/plugins/colored-man-pages/colored-man-pages.plugin.zsh>
     # set --global --export LESS_TERMCAP_mb (set_color --bold red) # blink
     # set --global --export LESS_TERMCAP_md (set_color --bold red) # bold
