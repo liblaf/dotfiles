@@ -1,5 +1,14 @@
 {
-  "notificationMode": "notifications",
+  "githubStarPromptDismissed": true,
   "inAppNotificationsEnabled": true,
-  "diffLayout": "split"
+  "mathRenderingEnabled": true,
+  "notificationMode": "notifications-and-sound",
+  "threadDetailsItems": {
+    "context": true,
+    "gitActions": true,
+    "machineLoad": true,
+    "repositories": true,
+    "tasks": true,
+    "usage": true
+  }
 }

@@ -4,9 +4,9 @@ set -o errexit
 set -o nounset
 set -o pipefail
 
-if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
-  export PATH="$HOME/.local/bin:$PATH"
-fi
+# {{ include ".snippets/lib.sh" }}
+
+append-path "$HOME/.local/bin"
 
 readonly extensions_to_install=(
   codex-meter@slobbe.github.io

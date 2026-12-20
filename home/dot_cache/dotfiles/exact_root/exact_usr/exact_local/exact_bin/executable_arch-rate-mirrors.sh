@@ -7,19 +7,17 @@ set -o pipefail
 
 readonly repo="$1"
 
-country="$(
-  curl --silent 'https://geoip.kde.org/v1/ubiquity' |
-    sed --quiet 's|.*<CountryCode>\(.*\)</CountryCode>.*|\1|p'
-)"
-if [[ -n $country ]]; then
-  export RATE_MIRRORS_ENTRY_COUNTRY="$country"
-  if [[ $country == "CN" ]]; then
-    export RATE_MIRRORS_COUNTRY_NEIGHBORS_PER_COUNTRY=0
-    export RATE_MIRRORS_COUNTRY_TEST_MIRRORS_PER_COUNTRY=50
-  fi
-fi
-
 case "$repo" in
+  'arch')
+    country="$(
+      curl --silent 'https://geoip.kde.org/v1/ubiquity' |
+        sed --quiet 's|.*<CountryCode>\(.*\)</CountryCode>.*|\1|p'
+    )"
+    if [[ $country == "CN" ]]; then
+      export RATE_MIRRORS_INCLUDE_COUNTRIES='CN'
+      export RATE_MIRRORS_COUNTRY_TEST_MIRRORS_PER_COUNTRY=50
+    fi
+    ;;
   'arch4edu')
     export RATE_MIRRORS_MIRROR_LIST_FILE='https://cdn.jsdelivr.net/gh/arch4edu/mirrorlist/mirrorlist.arch4edu'
     ;;

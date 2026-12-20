@@ -6,9 +6,7 @@ set -o pipefail
 
 # {{ if .server }}
 
-# {{ if lookPath "cloudflared" }}
 # cloudflared --version: {{ output "cloudflared" "--version" | trim }}
-# {{ end }}
 
 sudo cloudflared service uninstall
 sudo cloudflared service install --no-update-service '{{ (rbwFields "Cloudflare").TUNNEL_TOKEN.value }}'

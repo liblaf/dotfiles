@@ -1,0 +1,11 @@
+#!/bin/bash
+# -*- mode: sh; -*-
+set -o errexit
+set -o nounset
+set -o pipefail
+
+# {{ include ".snippets/lib.sh" }}
+
+append-path "$HOME/.bun/bin"
+
+t3 service install

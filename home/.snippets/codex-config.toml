@@ -3,7 +3,7 @@
 
 approval_policy = "on-request"
 approvals_reviewer = "auto_review"
-model = "gpt-6.2-sol"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "max"
 plan_mode_reasoning_effort = "max"
 # ref: <https://github.com/openai/codex/issues/3141#issuecomment-4236522565>
@@ -11,7 +11,7 @@ plan_mode_reasoning_effort = "max"
 sandbox_mode = "danger-full-access"
 
 [agents]
-default_subagent_model = "gpt-6.2-sol"
+default_subagent_model = "gpt-6.3-astra"
 default_subagent_reasoning_effort = "max"
 
 [analytics]
@@ -21,8 +21,8 @@ enabled = false
 memories = true
 
 [memories]
-consolidation_model = "gpt-6.2-sol"
-extract_model = "gpt-6.2-sol"
+consolidation_model = "gpt-6.3-astra"
+extract_model = "gpt-6.3-astra"
 
 [sandbox_workspace_write]
 network_access = true

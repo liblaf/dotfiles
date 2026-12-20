@@ -4,7 +4,7 @@ set -o errexit
 set -o nounset
 set -o pipefail
 
-# {{ include ".snippets/has-nvidia.sh" }}
+# {{ include ".snippets/lib.sh" }}
 
 # {{ include (joinPath .dirs.snippets "gnome.dconf") | sha256sum }}
 dconf load / < '{{ .dirs.snippets }}/gnome.dconf'

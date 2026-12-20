@@ -1,0 +1,66 @@
+{
+  "defaultAutoPull": true,
+  "defaultModelSelection": {
+    "instanceId": "codex",
+    "model": "gpt-6.3-astra",
+    "options": [
+      {
+        "id": "reasoningEffort",
+        "value": "max"
+      },
+      {
+        "id": "serviceTier",
+        "value": "default"
+      },
+      {
+        "id": "cyberAccessProgram",
+        "value": "standard"
+      }
+    ]
+  },
+  "favorites": [
+    {
+      "provider": "antigravity",
+      "model": "gemini-4-neon"
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.3-astra"
+    }
+  ],
+  "mcpGatewayEnabled": true,
+  "pullRequestMergeMethod": "squash",
+  "reviewGuidesEnabled": true,
+  "sidebarAutoSettleKeepPullRequests": true,
+  "sidebarAutoSettleOnMerge": false,
+  "sourceControlWritingStyle": {
+    "mode": "conventional_commits"
+  },
+  "storageCleanup": {
+    "browserArtifactsAfterDays": 8,
+    "logsAfterDays": 8,
+    "worktreeAfterDays": 8,
+    "worktreeOnDelete": true,
+    "worktreeOnMerge": true,
+    "worktreeSettledAfterDays": 8,
+    "worktreeUnchanged": true
+  },
+  "textGenerationModelSelection": {
+    "instanceId": "codex",
+    "model": "gpt-6.3-astra",
+    "options": [
+      {
+        "id": "reasoningEffort",
+        "value": "max"
+      },
+      {
+        "id": "serviceTier",
+        "value": "default"
+      },
+      {
+        "id": "cyberAccessProgram",
+        "value": "standard"
+      }
+    ]
+  }
+}

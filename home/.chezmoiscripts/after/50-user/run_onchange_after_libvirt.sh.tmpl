@@ -6,7 +6,7 @@ set -o pipefail
 
 if systemd-detect-virt --quiet; then exit; fi
 
-# {{ include ".snippets/group-add.sh" }}
+# {{ include ".snippets/lib.sh" }}
 
 # ref: <https://wiki.archlinux.org/title/Libvirt#Using_libvirt_group>
 group-add "libvirt"

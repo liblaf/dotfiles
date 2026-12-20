@@ -6,7 +6,8 @@ set -o pipefail
 
 # shellcheck disable=SC2016
 yq eval-all '. as $item ireduce ({}; . * $item )' \
-  --input-format json \
-  --output-format json \
   - \
-  "$CHEZMOI_SOURCE_DIR/.snippets/t3/desktop-settings.json"
+  "$CHEZMOI_SOURCE_DIR/.snippets/t3/desktop-settings.json" \
+  --indent 0 \
+  --input-format json \
+  --output-format json
