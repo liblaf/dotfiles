@@ -27,7 +27,7 @@ rclone config create Koofr koofr \
 rclone config create seafile seafile \
   url='https://cloud.tsinghua.edu.cn' \
   user='{{ (rbw "清华大学云盘").data.username }}' \
-  pass='{{ (rbwFields "清华大学云盘").data.password }}' \
+  pass='{{ (rbw "清华大学云盘").data.password }}' \
   override.user_agent='Seafile (Linux)'
 
 sudo systemctl --now enable "$(systemd-escape --suffix='automount' --path '/mnt/seafile')"

@@ -1,0 +1,3 @@
+[restic]
+password-file = "~/.config/restic/password.txt"
+repository = "sftp:COMP06:/bufferhdd/liqin/cherries"
