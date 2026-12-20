@@ -23,11 +23,11 @@ rclone config create Koofr koofr \
   user='{{ (rbw "Koofr").data.username }}' \
   password='{{ (rbwFields "Koofr").RCLONE_PASSWORD.value }}'
 
-# ref: <https://microlink.io/user-agents>
+# ref: <https://github.com/haiwen/seafile/blob/5826a1330038420204ddde57973f575cff9184ea/daemon/http-tx-mgr.c#L774>
 rclone config create seafile seafile \
   url='https://cloud.tsinghua.edu.cn' \
   user='{{ (rbw "清华大学云盘").data.username }}' \
   pass='{{ (rbwFields "清华大学云盘").data.password }}' \
-  override.user_agent='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'
+  override.user_agent='Seafile (Linux)'
 
 sudo systemctl --now enable "$(systemd-escape --suffix='automount' --path '/mnt/seafile')"
