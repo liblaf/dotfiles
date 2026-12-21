@@ -3,29 +3,39 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
+    '.github/workflows/shared-copier-update.yaml':
+        - 'actions/checkout@v7'
+        - 'actions/create-github-app-token@v3'
+        - 'peter-evans/create-pull-request@v8'
     '.github/workflows/shared-mega-linter.yaml':
         - 'actions/checkout@v7'
+        - 'actions/create-github-app-token@v3'
         - 'actions/upload-artifact@v7'
-        - 'autofix-ci/action@v1'
         - 'liblaf/megalinter-custom-flavor-all@main'
+        - 'peter-evans/create-pull-request@v8'
 dependencies:
     'actions/checkout@v7':
         ref: 'v7'
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
+    'actions/create-github-app-token@v3':
+        ref: 'v3'
+        commit: 'sha1-acaece7d8da19e4b5d04e168913c70a76932682e'
+        owner_id: 44036562
+        repo_id: 642580244
     'actions/upload-artifact@v7':
         ref: 'v7'
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'autofix-ci/action@v1':
-        ref: 'v1'
-        commit: 'sha1-c5b2d67aa2274e7b5a18224e8171550871fc7e4a'
-        owner_id: 114818642
-        repo_id: 544055925
     'liblaf/megalinter-custom-flavor-all@main':
         ref: 'main'
-        commit: 'sha1-b61f1b755c6daa7b1daa1af29c2d9d7f5162db0b'
+        commit: 'sha1-f95c26a0878b4393f064e02cfe73bdc21ec0cd1a'
         owner_id: 30631553
         repo_id: 1195920831
+    'peter-evans/create-pull-request@v8':
+        ref: 'v8'
+        commit: 'sha1-197560e40247a4a511e4a792e6dbcfbcabd37b03'
+        owner_id: 18365890
+        repo_id: 197176365

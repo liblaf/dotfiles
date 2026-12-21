@@ -3,6 +3,7 @@
 
 approval_policy = "on-request"
 approvals_reviewer = "auto_review"
+cli_auth_credentials_store = "file"
 model = "gpt-6.3-astra"
 model_reasoning_effort = "max"
 plan_mode_reasoning_effort = "max"
