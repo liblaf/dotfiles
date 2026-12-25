@@ -1,6 +1,7 @@
 packages:
   flatpak:
     - cn.feishu.Feishu
+    - com.notion.app.desktop.notion
     - com.tencent.WeChat
     - com.tencent.wemeet
     - io.typora.Typora
