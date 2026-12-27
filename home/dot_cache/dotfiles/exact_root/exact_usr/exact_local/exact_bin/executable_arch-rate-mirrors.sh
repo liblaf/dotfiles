@@ -5,17 +5,20 @@ set -o pipefail
 
 # ref: <https://github.com/CachyOS/CachyOS-PKGBUILDS/blob/master/cachyos-rate-mirrors/cachyos-rate-mirrors>
 
+function country() {
+  curl --silent 'https://geoip.kde.org/v1/ubiquity' |
+    sed --quiet 's|.*<CountryCode>\(.*\)</CountryCode>.*|\1|p'
+}
+
 readonly repo="$1"
 
 case "$repo" in
   'arch')
-    country="$(
-      curl --silent 'https://geoip.kde.org/v1/ubiquity' |
-        sed --quiet 's|.*<CountryCode>\(.*\)</CountryCode>.*|\1|p'
-    )"
-    if [[ $country == "CN" ]]; then
+    if [[ "$(country)" == "CN" ]]; then
+      export RATE_MIRRORS_COMPLETION='0.8'
+      export RATE_MIRRORS_COUNTRY_NEIGHBORS_PER_COUNTRY='0'
+      export RATE_MIRRORS_COUNTRY_TEST_MIRRORS_PER_COUNTRY='50'
       export RATE_MIRRORS_INCLUDE_COUNTRIES='CN'
-      export RATE_MIRRORS_COUNTRY_TEST_MIRRORS_PER_COUNTRY=50
     fi
     ;;
   'arch4edu')

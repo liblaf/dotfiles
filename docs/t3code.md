@@ -1,0 +1,26 @@
+# T3 Code
+
+- General > Notifications > Thread notifications: Notifications with sound
+- General > Notifications > In-app notifications: true
+- General > Display > Language: System default
+- Appearance > Interface > Thread details: ALL
+- Appearance > Interface > Render math: true
+- Providers > ...
+- Tools > MCP servers > + Add server:
+  - notion: <https://mcp.notion.com/mcp>
+- Threads > New threads > Model: ...
+- Threads > Auto-settle > Auto-settle merged threads: false
+- Threads > Auto-settle > Keep threads with a PR: true
+- Threads > Text generation > Text generation model: ...
+- Source control & issues > Repositories > Automatically pull: true
+- Source control & issues > Repositories > Default merge method: squash and merge
+- Source control & issues > Commits & pull requests > Commit and pull request writing: Conventional Commits
+- Source control & issues > Commits & pull requests > Review guides (beta): true
+- Worktrees > Cleanup > Delete worktrees with deleted threads: true
+- Worktrees > Cleanup > Delete merged worktrees: true
+- Worktrees > Cleanup > Delete inactive worktrees: 8 days
+- Worktrees > Cleanup > Delete settled worktrees: 8 days
+- Worktrees > Cleanup > Delete unchanged worktrees: true
+- Environments > This app > Local environment: false
+- Maintenance > Artifacts and logs > Delete old browser artifacts: 8 days
+- Maintenance > Artifacts and logs > Delete old rotated logs: 8 days
