@@ -31,7 +31,7 @@ dependencies:
         repo_id: 192625955
     'liblaf/megalinter-custom-flavor-all@main':
         ref: 'main'
-        commit: 'sha1-f95c26a0878b4393f064e02cfe73bdc21ec0cd1a'
+        commit: 'sha1-a183d17c91c983991d1a489cadf64fa2143c1601'
         owner_id: 30631553
         repo_id: 1195920831
     'peter-evans/create-pull-request@v8':
