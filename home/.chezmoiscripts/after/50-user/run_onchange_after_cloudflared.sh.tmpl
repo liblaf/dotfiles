@@ -6,9 +6,6 @@ set -o pipefail
 
 # {{ if .server }}
 
-# cloudflared --version: {{ output "cloudflared" "--version" | trim }}
-
-sudo cloudflared service uninstall
-sudo cloudflared service install --no-update-service '{{ (rbwFields "Cloudflare").TUNNEL_TOKEN.value }}'
+sudo systemctl --now enable cloudflared.service
 
 # {{ end }}

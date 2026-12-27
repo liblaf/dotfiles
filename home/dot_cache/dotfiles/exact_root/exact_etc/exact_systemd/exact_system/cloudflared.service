@@ -1,0 +1,20 @@
+# -*- mode: ini; -*-
+# ref: <https://github.com/cloudflare/cloudflared/blob/00b084f2a66c8035b0028b416c57b784f5a5bd08/cmd/cloudflared/linux_service.go#L76-L90>
+
+[Install]
+WantedBy = multi-user.target
+
+[Service]
+Environment = NO_AUTOUPDATE='true'
+Environment = TUNNEL_TOKEN_FILE='%d/cloudflared.token'
+Environment = TUNNEL_TRANSPORT_PROTOCOL='http2'
+ExecStart = cloudflared tunnel run
+LoadCredential = cloudflared.token
+Restart = on-failure
+RestartSec = 5s
+Type = notify
+
+[Unit]
+After = network-online.target
+Description = Cloudflare Tunnel client
+Wants = network-online.target

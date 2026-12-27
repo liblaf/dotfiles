@@ -20,7 +20,7 @@ force-inactive-lock = true
 lock = "/tmp/resticprofile-default.lock"
 # Flags passed to the restic command line:
 cleanup-cache = true
-password-file = "{{ .chezmoi.homeDir }}/.config/restic/password.txt"
+password-file = "{{ .chezmoi.homeDir }}/.config/credstore/restic.password"
 repository = "rclone:seafile:restic/{{ .chezmoi.hostname }}/"
 
 [default.env]
@@ -33,7 +33,6 @@ source = [
   "{{ .chezmoi.homeDir }}/.codex/",
   "{{ .chezmoi.homeDir }}/.t3/userdata/",
   # {{ if .server }}
-  "{{ .chezmoi.homeDir }}/srv/jellyfin/",
   "/var/lib/qbittorrent/",
   # {{ end }}
 ]
