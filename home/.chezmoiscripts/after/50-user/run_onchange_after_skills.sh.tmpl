@@ -4,13 +4,17 @@ set -o errexit
 set -o nounset
 set -o pipefail
 
+# {{ include "dot_config/exact_skills/config.yaml" | sha256sum }}
+
 # {{ include ".snippets/lib.sh" }}
 
 append-path "$HOME/.bun/bin"
 
-skills add 'https://skills.sh/p/bPQg22BUoTYVwGXy' --global \
-  --agent 'antigravity-cli' \
-  --agent 'claude-code' \
-  --agent 'codex' \
-  --agent 'opencode' \
-  --yes
+skills add 'labarba/sciwrite' --skill 'sciwrite' --yes
+skills add 'liblaf/cherries' --yes
+skills add 'liblaf/skills' --yes
+skills add 'makenotion/notion-cookbook' --yes \
+  --skill 'notion-setup' \
+  --skill 'notion-knowledge-capture' \
+  --skill 'notion-research-documentation'
+skills add 'vercel-labs/skills' --skill 'find-skills' --yes

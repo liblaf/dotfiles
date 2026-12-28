@@ -23,9 +23,10 @@ words:
   - bingwallpaper
   - bioconda
   - bmalehorn
-  - btrfs
   - buildenv
+  - buildx
   - bunx
+  - busctl
   - cachy
   - cachyos
   - caffe
@@ -40,7 +41,6 @@ words:
   - cnnic
   - cometml
   - connec
-  - cppcheck
   - cpus
   - csvlens
   - cytoolz
@@ -54,6 +54,7 @@ words:
   - difft
   - difftastic
   - distcc
+  - diátaxis
   - dnsmasq
   - dnssec
   - dnut
@@ -63,6 +64,7 @@ words:
   - dustypomerleau
   - dyndns
   - earlyoom
+  - eecs
   - einops
   - emptydirs
   - esac
@@ -72,7 +74,6 @@ words:
   - fini
   - firewalld
   - fnox
-  - forgejo
   - freeipmi
   - fwupd
   - garuda
@@ -82,12 +83,9 @@ words:
   - gerrnperl
   - getid
   - gext
-  - ghostty
-  - glab
   - gloga
   - glvnd
   - goauthing
-  - golangci
   - gotmpl
   - gpasswd
   - gping
@@ -107,11 +105,11 @@ words:
   - jamief
   - jaxtyping
   - journalctl
-  - khtml
   - kisstkondoros
   - kohler
   - konsole
   - koofr
+  - labarba
   - lessutfchardef
   - liblaf
   - libva
@@ -132,6 +130,7 @@ words:
   - mitchellh
   - mkdocstrings
   - mkhl
+  - mklroot
   - msdl
   - msys
   - mteam
@@ -145,11 +144,11 @@ words:
   - newgrp
   - nico
   - njpwerner
-  - nmap
   - nmcli
   - noatime
   - noconfirm
   - nodev
+  - noheadings
   - nopasswd
   - noproxy
   - nosuid
@@ -189,6 +188,7 @@ words:
   - pygmentex
   - pygments
   - pypi
+  - pyproject
   - pytest
   - pyvista
   - pyviz
@@ -198,6 +198,7 @@ words:
   - rapidsai
   - rdkit
   - reannounce
+  - relock
   - remmina
   - repomix
   - resolv
@@ -209,12 +210,12 @@ words:
   - sccache
   - scipy
   - sharzyl
-  - shfmt
   - shuf
   - simpleitk
   - sjtug
   - smstools
   - smtps
+  - socialify
   - socksio
   - somo
   - soumith
@@ -245,6 +246,7 @@ words:
   - trizen
   - twemoji
   - uaccess
+  - udevil
   - udisksctl
   - uefi
   - unconfigured
@@ -255,9 +257,11 @@ words:
   - vdpau
   - vdpauinfo
   - venv
+  - vercel
   - viddy
   - virsh
   - virt
+  - wadler
   - waka
   - wakatime
   - wanxiang

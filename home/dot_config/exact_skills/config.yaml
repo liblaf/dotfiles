@@ -1,0 +1,11 @@
+# $schema: https://raw.githubusercontent.com/vercel-labs/skills/refs/heads/main/schema/config.json
+
+scope: global
+
+agents:
+  default:
+    - antigravity-cli
+    - claude-code
+    - codex
+    - github-copilot
+    - opencode
