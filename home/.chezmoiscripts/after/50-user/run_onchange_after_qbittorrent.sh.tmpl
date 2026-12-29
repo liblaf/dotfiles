@@ -6,6 +6,8 @@ set -o pipefail
 
 # {{ if .server }}
 
+# {{ include ".snippets/lib.sh" }}
+
 sudo systemctl --now enable qbittorrent-nox.service
 
 function qbt-configure() {
@@ -41,5 +43,9 @@ password="${password##"$password_prefix"}"
 if [[ -z $username || -z $password ]] || ! qbt-configure "$username" "$password"; then
   qbt-configure '{{ (rbw "qBittorrent").data.username }}' '{{ (rbw "qBittorrent").data.password }}'
 fi
+
+# {{ gitHubLatestReleaseAssetURL "liblaf/swarmfolio" "swarmfolio-linux-amd64.tar.gz" }}
+append-path "$HOME/.local/bin"
+swarmfolio service install
 
 # {{ end }}
